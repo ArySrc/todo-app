@@ -1,334 +1,233 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TO-DO APP</title>
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-  <style>
-    body {
-      background: linear-gradient(45deg, #a6c0fe, #8ca6fc);
-      margin: 0;
-      padding: 20px;
-      height: 100%;
-      width: 100%;
-      box-sizing: border-box;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: 'Arial', sans-serif;
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 600px;
-      background-color: rgba(255, 255, 255, 0.9);
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-    }
-
-    h1 {
-      text-align: center;
-      color: #4285f4;
-      font-weight: bold;
-    }
-
-    .task-input {
-      display: flex;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .task-input i {
-      font-size: 24px;
-      margin-right: 10px;
-      color: #4285f4;
-    }
-
-    .task-input input {
-      flex-grow: 1;
-      padding: 10px;
-      border: 1px solid #4285f4;
-      border-radius: 4px;
-      font-size: 16px;
-      background-color: rgba(255, 255, 255, 0.9);
-    }
-
-    #addTaskBtn {
-      cursor: pointer;
-      padding: 10px;
-      background-color: #4285f4;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      font-size: 16px;
-      margin-left: 10px;
-      /* Added margin for spacing */
-    }
-
-    #addTaskBtn:hover {
-      background-color: #0d47a1;
-    }
-
-    .controls {
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .filters {
-      display: flex;
-      justify-content: center;
-    }
-
-    .filters span {
-      cursor: pointer;
-      padding: 10px;
-      margin: 0 5px;
-      border: 1px solid #4285f4;
-      border-radius: 4px;
-      color: #4285f4;
-      background-color: rgba(255, 255, 255, 0.8);
-    }
-
-    .filters span.active {
-      background-color: #4285f4;
-      color: #fff;
-    }
-
-    .task-box {
-      list-style: none;
-      padding: 0;
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column-reverse;
-    }
-
-    .task {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border: 1px solid #4285f4;
-      border-radius: 4px;
-      margin-bottom: 10px;
-      padding: 10px;
-      background-color: rgba(255, 255, 255, 0.9);
-    }
-
-    .task label {
-      display: flex;
-      align-items: center;
-    }
-
-    .task p {
-      margin: 0;
-      flex-grow: 1;
-      padding-left: 10px;
-      color: #4c4c4c;
-    }
-
-    .checked {
-      text-decoration: line-through;
-      color: #888;
-    }
-
-    .settings {
-      position: relative;
-    }
-
-    .uil-ellipsis-h {
-      cursor: pointer;
-    }
-
-    .task-menu {
-      position: absolute;
-      top: 20px;
-      right: 0;
-      background-color: rgba(255, 255, 255, 0.9);
-      border: 1px solid #4285f4;
-      border-radius: 4px;
-      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-      list-style: none;
-      padding: 0;
-      display: none;
-    }
-
-    .task-menu li {
-      cursor: pointer;
-      padding: 10px;
-    }
-
-    .task-menu li:hover {
-      background-color: #f4f4f4;
-    }
-
-    .show {
-      display: block;
-    }
-
-    .clear-btn {
-      cursor: pointer;
-      padding: 10px;
-      background-color: #4285f4;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      font-size: 16px;
-      float: right;
-    }
-
-    .clear-btn.active {
-      background-color: #0d47a1;
-    }
-
-    .clear-btn:hover {
-      background-color: #0d47a1;
-    }
-  </style>
+  <title>Todos</title>
+  <meta name="description" content="A minimal, responsive todo application with local storage persistence.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <div class="app-container">
-    <h1>TO-DO APP</h1>
-    <div class="task-input">
-      <i class="fas fa-check-circle"></i>
-      <input type="text" id="taskInput" placeholder="Add a new task">
-      <button id="addTaskBtn" onclick="addtask()">Add Task</button>
-    </div>
-    <div class="controls">
-      <div class="filters">
-        <span class="active" id="all">All Tasks</span>
-        <span id="pending">Remaining</span>
-        <span id="completed">Finished</span>
+  <a class="skip-link" href="#main-content">Skip to todos</a>
+
+  <div class="workspace">
+    <header class="app-header">
+      <div class="header-left">
+        <h1>Todos</h1>
+        <span class="header-count" id="summary-line" aria-live="polite"></span>
       </div>
-    </div>
-    <ul class="task-box"></ul>
-    <button class="clear-btn">Clear all</button>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="desktop-add-btn"
+          id="desktop-add-btn"
+          aria-haspopup="dialog"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add Todo</span>
+        </button>
+
+        <button
+          type="button"
+          class="text-action-btn"
+          id="clear-completed-btn"
+          hidden
+        >
+          Clear completed
+        </button>
+
+        <button
+          type="button"
+          class="icon-text-btn"
+          id="theme-toggle"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+        >
+          <span class="theme-label-light">Dark</span>
+          <span class="theme-label-dark">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Filter and search todos">
+      <div class="status-tabs" role="tablist" aria-label="Completion status">
+        <button type="button" role="tab" class="status-tab is-active" data-status="all" aria-selected="true">
+          All <span class="tab-count" id="count-all">0</span>
+        </button>
+        <button type="button" role="tab" class="status-tab" data-status="active" aria-selected="false">
+          Active <span class="tab-count" id="count-active">0</span>
+        </button>
+        <button type="button" role="tab" class="status-tab" data-status="completed" aria-selected="false">
+          Completed <span class="tab-count" id="count-completed">0</span>
+        </button>
+      </div>
+
+      <div class="toolbar-filters">
+        <label class="sr-only" for="category-filter">Filter by category</label>
+        <select id="category-filter" class="toolbar-select"></select>
+
+        <label class="sr-only" for="priority-filter">Filter by priority</label>
+        <select id="priority-filter" class="toolbar-select">
+          <option value="all">All priorities</option>
+          <option value="high">High priority</option>
+          <option value="medium">Medium priority</option>
+          <option value="low">Low priority</option>
+        </select>
+
+        <label class="sr-only" for="search-input">Search todos</label>
+        <input
+          type="search"
+          id="search-input"
+          class="toolbar-search"
+          placeholder="Search todos..."
+          autocomplete="off"
+        >
+      </div>
+    </section>
+
+    <main id="main-content" class="app-main">
+      <div class="status-banner" id="storage-error" role="alert" hidden>
+        <span id="storage-error-text"></span>
+        <button type="button" class="banner-dismiss-btn" id="dismiss-error">Dismiss</button>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-illustration" aria-hidden="true">
+          <svg viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="105" r="72" fill="var(--illus-circle)" />
+            <circle cx="164" cy="48" r="20" fill="var(--accent)" />
+            <text x="164" y="55" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="700" font-family="inherit">?</text>
+            <rect x="88" y="96" width="44" height="58" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2" />
+            <line x1="98" y1="112" x2="122" y2="112" stroke="var(--border-strong)" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="98" y1="124" x2="122" y2="124" stroke="var(--border-strong)" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="98" y1="136" x2="114" y2="136" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="144" y="130" width="18" height="24" rx="2" fill="var(--illus-pot)" />
+            <rect x="148" y="106" width="10" height="24" rx="5" fill="var(--illus-plant)" />
+            <rect x="155" y="114" width="7" height="14" rx="3.5" fill="var(--illus-plant)" />
+          </svg>
+        </div>
+        <p class="empty-title" id="empty-title">No todos yet</p>
+        <p class="empty-copy" id="empty-copy">Todos you add will appear here</p>
+        <button type="button" class="reset-filters-btn" id="reset-filters-btn" hidden>Reset filters</button>
+      </div>
+
+      <section class="todos-container" id="todos-container" aria-label="Todo list" hidden>
+        <ul id="active-list" class="todo-grid" aria-label="Active todos"></ul>
+
+        <div class="section-divider" id="completed-divider" hidden>
+          <span>Completed</span>
+        </div>
+
+        <ul id="completed-list" class="todo-grid is-completed-list" aria-label="Completed todos"></ul>
+      </section>
+    </main>
   </div>
 
-  <script>
-    const taskInput = document.getElementById("taskInput");
-    const filters = document.querySelectorAll(".filters span");
-    const clearAll = document.querySelector(".clear-btn");
-    const taskBox = document.querySelector(".task-box");
+  <!-- Mobile Floating Action Button -->
+  <button
+    type="button"
+    class="fab-btn"
+    id="open-modal-btn"
+    aria-label="Add new todo"
+    aria-haspopup="dialog"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
 
-    let editId, isEditTask = false, todos = JSON.parse(localStorage.getItem("todo-list")) || [];
+  <!-- Add / Edit Todo Modal -->
+  <div class="modal-backdrop" id="todo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Todo</h2>
+        <button type="button" class="modal-close-btn" id="close-modal-btn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
 
-    filters.forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelector("span.active").classList.remove("active");
-        btn.classList.add("active");
-        showTodo(btn.id);
-      });
-    });
+      <form id="todo-form" class="modal-form" novalidate>
+        <div class="field-group">
+          <label for="todo-input" class="field-label">To-do</label>
+          <input
+            type="text"
+            id="todo-input"
+            class="field-input"
+            name="title"
+            placeholder="What needs to be done?"
+            autocomplete="off"
+            maxlength="200"
+            required
+          >
+          <p class="form-feedback" id="form-feedback" role="alert" hidden></p>
+        </div>
 
-    function showTodo(filter) {
-      let liTag = "";
-      if (todos.length > 0) {
-        todos.forEach((todo, id) => {
-          let completed = todo.status === "completed" ? "checked" : "";
-          if (filter === todo.status || filter === "all") {
-            liTag += `<li class="task">
-                        <label for="${id}">
-                          <input onclick="updateStatus(this)" type="checkbox" id="${id}" ${completed}>
-                          <p class="${completed}">${todo.name}</p>
-                        </label>
-                        <div class="settings">
-                          <i onclick="showMenu(this)" class="uil uil-ellipsis-h"></i>
-                          <ul class="task-menu">
-                            <li onclick='editTask(${id}, "${todo.name}")'><i class="uil uil-pen"></i>Edit</li>
-                            <li onclick='deleteTask(${id}, "${filter}")'><i class="uil uil-trash"></i>Delete</li>
-                          </ul>
-                        </div>
-                      </li>`;
-          }
-        });
-      }
-      taskBox.innerHTML = liTag || `<span>No task here!</span>`;
-      updateClearButtonState();
-    }
+        <div class="field-group">
+          <label for="todo-label" class="field-label">Category</label>
+          <div class="select-wrapper">
+            <select id="todo-label" name="label" class="field-select"></select>
+            <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
 
-    function updateClearButtonState() {
-      clearAll.classList.toggle("active", todos.length > 0);
-    }
+        <div class="field-group" id="custom-label-group" hidden>
+          <label for="custom-label-input" class="field-label">Custom category name</label>
+          <input
+            type="text"
+            id="custom-label-input"
+            class="field-input"
+            placeholder="e.g. Fitness, Finance, Study"
+            autocomplete="off"
+            maxlength="30"
+          >
+        </div>
 
-    function showMenu(selectedTask) {
-      let menuDiv = selectedTask.parentElement.lastElementChild;
-      menuDiv.classList.add("show");
-      document.addEventListener("click", e => {
-        if (e.target.tagName !== "I" || e.target !== selectedTask) {
-          menuDiv.classList.remove("show");
-        }
-      });
-    }
+        <div class="field-group">
+          <span class="field-label" id="priority-group-label">Priority</span>
+          <div class="priority-slider" role="radiogroup" aria-labelledby="priority-group-label">
+            <div class="priority-track" aria-hidden="true"></div>
+            <button type="button" class="priority-stop is-selected" role="radio" aria-checked="true" data-priority="low">
+              <span class="stop-dot"></span>
+              <span class="stop-label">Low</span>
+            </button>
+            <button type="button" class="priority-stop" role="radio" aria-checked="false" data-priority="medium">
+              <span class="stop-dot"></span>
+              <span class="stop-label">Medium</span>
+            </button>
+            <button type="button" class="priority-stop" role="radio" aria-checked="false" data-priority="high">
+              <span class="stop-dot"></span>
+              <span class="stop-label">High</span>
+            </button>
+          </div>
+        </div>
 
-    function updateStatus(selectedTask) {
-      let taskName = selectedTask.parentElement.lastElementChild;
-      if (selectedTask.checked) {
-        taskName.classList.add("checked");
-        todos[selectedTask.id].status = "completed";
-      } else {
-        taskName.classList.remove("checked");
-        todos[selectedTask.id].status = "pending";
-      }
-      localStorage.setItem("todo-list", JSON.stringify(todos))
-    }
+        <div class="modal-footer">
+          <button type="submit" class="done-btn" id="save-todo-btn">Done</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    function editTask(taskId, textName) {
-      editId = taskId;
-      isEditTask = true;
-      taskInput.value = textName;
-      taskInput.focus();
-      taskInput.classList.add("active");
-    }
+  <!-- Undo Toast -->
+  <div class="undo-toast" id="undo-toast" role="status" aria-live="polite" hidden>
+    <span id="undo-message"></span>
+    <div class="undo-actions">
+      <button type="button" class="undo-btn" id="undo-btn">Undo</button>
+      <button type="button" class="undo-dismiss-btn" id="undo-dismiss-btn" aria-label="Dismiss notification">Close</button>
+    </div>
+  </div>
 
-    function deleteTask(deleteId, filter) {
-      isEditTask = false;
-      todos.splice(deleteId, 1);
-      localStorage.setItem("todo-list", JSON.stringify(todos));
-      showTodo(filter);
-    }
-
-    clearAll.addEventListener("click", () => {
-      isEditTask = false;
-      todos.splice(0, todos.length);
-      localStorage.setItem("todo-list", JSON.stringify(todos));
-      showTodo()
-    });
-
-    function addtask() {
-      const userTask = taskInput.value.trim();
-      if (userTask) {
-        if (!isEditTask) {
-          todos = !todos ? [] : todos;
-          const taskInfo = { name: userTask, status: "pending" };
-          todos.push(taskInfo);
-        } else {
-          isEditTask = false;
-          todos[editId].name = userTask;
-        }
-        taskInput.value = "";
-        localStorage.setItem("todo-list", JSON.stringify(todos));
-        showTodo(document.querySelector("span.active").id);
-      }
-    }
-
-    taskInput.addEventListener("keyup", (e) => {
-      if (e.key === "Enter") {
-        addtask();
-      }
-    });
-  </script>
-
-
-  <a id="floating-button" href="https://www.instagram.com/arycodes" target="_blank"
-    style="position:fixed;bottom:20px;right:20px;background-color:#fff;color:#000;border:none;border-radius:50%;padding:15px;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,0.2);transition:background-color 0.3s ease,transform 0.3s ease;display:flex;align-items:center;justify-content:center;text-decoration:none;transform-style:preserve-3d;perspective:1000px;">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js"></script>
-    <i class="fab fa-instagram" style="font-size:24px;transform:rotateY(0deg);transition:transform 0.3s ease;"></i>
-  </a>
+  <script src="script.js"></script>
 </body>
-
 </html>
